@@ -12,7 +12,7 @@ entity pipeline32_present is
         state        : in  std_logic_vector(63 downto 0);
         key          : in  std_logic_vector(79 downto 0);
         valid_in     : in  std_logic;
-        cypher_state : out std_logic_vector(63 downto 0);
+        cypher_state : out std_logic_vector(63 downto 0)
     );
 end pipeline32_present;
 
@@ -63,10 +63,10 @@ begin
 
         round_inst: entity work.top
             port map(
-                plaintext  => states(i),
-                master_key => keys(i),
-                count      => std_logic_vector(to_unsigned(i + 1, 5)),
-                state_out  => states_comb(i),
+                state  => states(i),
+                key => keys(i),
+                count      => to_unsigned(i + 1, 5),
+                new_state  => states_comb(i),
                 next_key   => keys_comb(i)
             );
 
